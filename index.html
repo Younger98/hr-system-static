@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HR 人力資源系統</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: #f8fafc; }
+    .app-layout { display: flex; min-height: 100vh; }
+    .sidebar { width: 260px; background: #1e293b; color: #fff; min-height: 100vh; }
+    .sidebar-header { padding: 16px; display: flex; align-items: center; gap: 8px; border-bottom: 1px solid #334155; }
+    .logo-icon { font-size: 24px; }
+    .logo-text { font-size: 18px; font-weight: 600; }
+    .menu-list { list-style: none; padding: 8px; }
+    .menu-item { margin-bottom: 4px; }
+    .menu-link { display: flex; align-items: center; gap: 12px; padding: 12px; color: #94a3b8; text-decoration: none; border-radius: 8px; transition: all 0.2s; }
+    .menu-link:hover { background: #334155; color: #fff; }
+    .menu-item.active .menu-link { background: #3b82f6; color: #fff; }
+    .menu-icon { font-size: 18px; width: 24px; text-align: center; }
+    .main-content { flex: 1; display: flex; flex-direction: column; }
+    .header { height: 60px; background: #fff; border-bottom: 1px solid #e2e8f0; display: flex; align-items: center; justify-content: space-between; padding: 0 24px; }
+    .page-title { font-size: 20px; font-weight: 600; color: #1e293b; }
+    .role-switcher { padding: 8px 16px; background: #f1f5f9; border-radius: 8px; cursor: pointer; font-size: 14px; }
+    .page-content { padding: 24px; }
+    .filter-section { background: #fff; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 24px; overflow: hidden; }
+    .filter-header { padding: 12px 20px; border-bottom: 1px solid #e2e8f0; }
+    .region-tabs { display: flex; gap: 8px; }
+    .region-tab { padding: 8px 16px; border: none; background: transparent; color: #64748b; cursor: pointer; border-radius: 6px; }
+    .region-tab.active { background: #3b82f6; color: #fff; }
+    .filter-form { padding: 20px; }
+    .form-row { display: flex; gap: 12px; flex-wrap: wrap; align-items: flex-end; }
+    .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 12px; font-weight: 500; color: #64748b; }
+    .form-group input, .form-group select { padding: 6px 10px; border: 1px solid #e2e8f0; border-radius: 6px; font-size: 13px; min-width: 100px; }
+    .btn { padding: 8px 16px; border: none; border-radius: 6px; font-size: 14px; cursor: pointer; }
+    .btn-primary { background: #3b82f6; color: #fff; }
+    .charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 24px; }
+    .chart-card { background: #fff; border-radius: 8px; border: 1px solid #e2e8f0; padding: 20px; }
+    .card-title { font-size: 16px; font-weight: 600; color: #1e293b; margin: 0 0 16px 0; }
+    .bar-chart { display: flex; flex-direction: column; gap: 16px; }
+    .bar-item { display: flex; flex-direction: column; gap: 4px; }
+    .bar-label { font-size: 13px; font-weight: 500; color: #475569; }
+    .bar-container { display: flex; align-items: center; gap: 8px; }
+    .bar { height: 20px; border-radius: 4px; min-width: 4px; background: linear-gradient(90deg, #3b82f6, #60a5fa); }
+    .bar-value { font-size: 12px; font-weight: 600; color: #1e293b; min-width: 40px; }
+    .table-container { overflow-x: auto; background: #fff; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .data-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    .data-table thead { background: #f8fafc; }
+    .data-table th { padding: 12px 16px; font-weight: 600; color: #475569; border-bottom: 2px solid #e2e8f0; text-align: left; }
+    .data-table td { padding: 12px 16px; color: #1e293b; border-bottom: 1px solid #f1f5f9; }
+    .data-table tr:hover { background: #f8fafc; }
+    .badge { display: inline-flex; padding: 4px 10px; font-size: 12px; font-weight: 500; border-radius: 12px; }
+    .badge-pending { background: #fef3c7; color: #d97706; }
+    .badge-approved { background: #dcfce7; color: #16a34a; }
+    .badge-rejected { background: #fee2e2; color: #dc2626; }
+    @media (max-width: 1024px) { .charts-row { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-header"><span class="logo-icon">📋</span><span class="logo-text">HR系統</span></div>
+      <ul class="menu-list">
+        <li class="menu-item active"><a href="#" class="menu-link"><span class="menu-icon">✨</span><span>目願清單</span></a></li>
+        <li class="menu-item"><a href="#" class="menu-link"><span class="menu-icon">🎯</span><span>目標設定</span></a></li>
+        <li class="menu-item"><a href="#" class="menu-link"><span class="menu-icon">📊</span><span>績效評核</span></a></li>
+        <li class="menu-item"><a href="#" class="menu-link"><span class="menu-icon">📈</span><span>PIP</span></a></li>
+        <li class="menu-item"><a href="#" class="menu-link"><span class="menu-icon">💎</span><span>潛力評比</span></a></li>
+        <li class="menu-item"><a href="#" class="menu-link"><span class="menu-icon">🚀</span><span>晉升</span></a></li>
+        <li class="menu-item"><a href="#" class="menu-link"><span class="menu-icon">📝</span><span>問卷</span></a></li>
+        <li class="menu-item"><a href="#" class="menu-link"><span class="menu-icon">📖</span><span>操作手冊</span></a></li>
+        <li class="menu-item"><a href="#" class="menu-link"><span class="menu-icon">📞</span><span>承辦窗口</span></a></li>
+        <li class="menu-item"><a href="#" class="menu-link"><span class="menu-icon">📢</span><span>公佈欄</span></a></li>
+        <li class="menu-item"><a href="#" class="menu-link"><span class="menu-icon">📧</span><span>通知信</span></a></li>
+        <li class="menu-item"><a href="#" class="menu-link"><span class="menu-icon">⚙️</span><span>職能設定檔</span></a></li>
+      </ul>
+    </aside>
+    <div class="main-content">
+      <header class="header"><h1 class="page-title">目標設定</h1><div class="role-switcher">人力資源單位 ▼</div></header>
+      <main class="page-content">
+        <div class="filter-section">
+          <div class="filter-header"><div class="region-tabs"><button class="region-tab">全部地區</button><button class="region-tab active">台灣區</button><button class="region-tab">中國區</button><button class="region-tab">海外區</button></div></div>
+          <div class="filter-form"><div class="form-row"><div class="form-group"><label>年度</label><select><option>2026</option><option>2025</option></select></div><div class="form-group"><label>事業群(BG)</label><select><option>全部</option><option>JCDU10</option><option>JCDU20</option></select></div><div class="form-group"><label>部門</label><input type="text" placeholder="請輸入..."></div><div class="form-group"><label>員工 ID/職等</label><input type="text" placeholder="請輸入..."></div><div class="form-group"><label>&nbsp;</label><button class="btn btn-primary">🔍 搜尋</button></div></div></div>
+        </div>
+        <div class="charts-row">
+          <div class="chart-card"><h3 class="card-title">目標設定完成率</h3><div class="bar-chart"><div class="bar-item"><span class="bar-label">JCDU10</span><div class="bar-container"><div class="bar" style="width: 50%"></div><span class="bar-value">50%</span></div></div><div class="bar-item"><span class="bar-label">JCDU20</span><div class="bar-container"><div class="bar" style="width: 65%"></div><span class="bar-value">65%</span></div></div><div class="bar-item"><span class="bar-label">JCDU30</span><div class="bar-container"><div class="bar" style="width: 15%"></div><span class="bar-value">15%</span></div></div><div class="bar-item"><span class="bar-label">JCDU40</span><div class="bar-container"><div class="bar" style="width: 75%"></div><span class="bar-value">75%</span></div></div><div class="bar-item"><span class="bar-label">JCDU50</span><div class="bar-container"><div class="bar" style="width: 40%"></div><span class="bar-value">40%</span></div></div></div></div>
+          <div class="chart-card"><h3 class="card-title">完成進度表</h3><table class="data-table"><thead><tr><th>單位</th><th>完成</th><th>未完成</th><th>完成率</th><th>總人數</th></tr></thead><tbody><tr><td>JCDU10</td><td>25</td><td>25</td><td>50%</td><td>50</td></tr><tr><td>JCDU20</td><td>33</td><td>17</td><td>65%</td><td>50</td></tr><tr><td>JCDU30</td><td>8</td><td>42</td><td>15%</td><td>50</td></tr><tr><td>JCDU40</td><td>38</td><td>12</td><td>75%</td><td>50</td></tr><tr><td>JCDU50</td><td>20</td><td>30</td><td>40%</td><td>50</td></tr></tbody></table></div>
+        </div>
+        <div class="chart-card"><h3 class="card-title">詳細資料列表</h3><table class="data-table"><thead><tr><th>年度</th><th>BG</th><th>部門</th><th>ID</th><th>姓名</th><th>支薪群</th><th>主管</th><th>狀態</th></tr></thead><tbody><tr><td>2026</td><td>JCDU10</td><td>研發部</td><td>A001</td><td>王小明</td><td>正職</td><td>李主管</td><td><span class="badge badge-approved">已完成</span></td></tr><tr><td>2026</td><td>JCDU20</td><td>工程部</td><td>A002</td><td>陳小華</td><td>正職</td><td>張主管</td><td><span class="badge badge-pending">審核中</span></td></tr><tr><td>2026</td><td>JCDU30</td><td>業務部</td><td>A003</td><td>林小萍</td><td>約聘</td><td>劉主管</td><td><span class="badge badge-rejected">未完成</span></td></tr></tbody></table></div>
+      </main>
+    </div>
+  </div>
+</body>
+</html>
